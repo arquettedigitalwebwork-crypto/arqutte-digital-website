@@ -1,0 +1,67 @@
+# Every push to "source" builds the website and puts the finished pages on "main".
+# Hostinger copies "main" into public_html, so never edit "main" by hand.
+name: Build and deploy
+
+on:
+  push:
+    branches: [source]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build the pages
+        run: npm run build
+
+      - name: Stop if something important is missing
+        run: |
+          cd out
+          for file in index.html 404.html robots.txt sitemap.xml .htaccess img/og.jpg video/film.mp4; do
+            test -s "$file" || { echo "::error::$file is missing"; exit 1; }
+          done
+          test "$(grep -o '<h1' index.html | wc -l)" = 1 || { echo "::error::The home page must have exactly one H1"; exit 1; }
+          grep -q 'rel="canonical" href="https://arquettedigital.com' index.html || { echo "::error::The canonical link is missing"; exit 1; }
+          grep -q 'application/ld+json' index.html || { echo "::error::The Google data is missing"; exit 1; }
+          ! grep -qi 'noindex' index.html || { echo "::error::The home page is hidden from Google"; exit 1; }
+          echo "$GITHUB_SHA" > version.txt
+
+      - name: Put the finished pages on main
+        run: |
+          git fetch --depth=1 origin main
+          git worktree add --detach "$RUNNER_TEMP/live" FETCH_HEAD
+          cd "$RUNNER_TEMP/live"
+          git rm -rq --ignore-unmatch .
+          cp -a "$GITHUB_WORKSPACE/out/." .
+          git add -A -f
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Deploy ${GITHUB_SHA::7}"
+          git push origin HEAD:main
+
+      - name: Check the live website
+        run: |
+          for try in $(seq 1 30); do
+            live=$(curl -s -m 15 "https://arquettedigital.com/version.txt?$try" || true)
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              curl -sf -m 15 https://arquettedigital.com/ | grep -q '<h1' && { echo "Live."; exit 0; }
+            fi
+            sleep 10
+          done
+          echo "::warning::The pages are on main, but arquettedigital.com is not showing them yet. Check Git in the Hostinger panel."

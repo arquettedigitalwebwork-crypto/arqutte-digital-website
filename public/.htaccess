@@ -19,7 +19,7 @@ RewriteRule ^index\.html$ / [R=301,L]
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
-<FilesMatch "\.(woff2|webp|png|jpg)$">
+<FilesMatch "\.(woff2|webp|png|jpg|mp4)$">
 Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>
 <FilesMatch "\.html$">

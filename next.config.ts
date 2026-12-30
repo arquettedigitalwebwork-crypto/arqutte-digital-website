@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  output: "export", // plain HTML in out/, ready for Hostinger's public_html
-  images: { unoptimized: true },
+  output: "export", // plain files in out/, which work on every Hostinger plan
   turbopack: { root: __dirname },
 };
 export default config;

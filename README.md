@@ -1,20 +1,26 @@
-# Arquette Digital, home page
+# Arquette Digital, home page (white version)
 
-Next.js 16 (App Router) with `output: "export"`: `npm run build` writes plain HTML, CSS and a small script to `out/`. Nothing runs on the server, so `out/` can be uploaded as is to Hostinger's `public_html`.
+The finished page from the developer package of 30 December 2026, used as delivered. Do not redesign or reword it without approval.
 
-- `content/home.ts`: all page copy, word for word from `docs/CONTENT.md`. Do not reword without approval.
-- `content/schema.json`: the structured data, sent in the HTML as JSON-LD. The FAQ section renders from it, so the visible FAQs and the schema never drift apart.
-- `content/projects.ts`: the hidden layout for 2 or 3 client projects with large photos. Add entries and it appears.
-- `app/page.tsx`: the one page. `app/globals.css`: the design (phone first, 8px steps, 12 columns, 1240px max).
-- `components/`: the parts that need the browser (menu, calculator with sliders and live chart, WhatsApp form, logo strip, bottom bar).
-- `components/Logo3D.tsx`: the 3D "A" in the hero (three.js, desktop only, loads after the page). It stays on screen while the page scrolls and the camera goes through it. Its shape in `content/logo-outline.json` is traced from `public/img/a.webp`, and that image is its front face.
-- `components/ServicesScene.tsx`: 64 blocks that rebuild into a new shape for each service. One arrangement per service, in the order of `content/home.ts`. Loads when the visitor gets near it.
-- `components/Blocks.tsx`: the block drawings on the three starting points. `components/Peek.tsx`: the client logo that follows the mouse.
-- `components/SmoothScroll.tsx`: eased wheel scrolling (lenis, desktop only) and the `.moving` class that starts the scroll effects after the first paint. Keep that delay: it protects the phone loading time.
-- The other scroll effects are CSS only, at the end of `app/globals.css`. Everything switches off for people who use reduced motion, and browsers without 3D or scroll timelines show a still page.
-- `public/.htaccess`: http to https, www to non-www, 404 page, cache headers.
+Next.js 16 (App Router) with `output: "export"`: `npm run build` writes plain files to `out/`, which can be uploaded as is to Hostinger's `public_html`.
 
-Service names are plain text on purpose: link one only when its page is live.
+- `components/`: one file for each part of the page.
+- `lib/site.js`: all behaviour (videos, film window, 12 steps, break-even planner, WhatsApp form). The WhatsApp number is set once, at the top.
+- `lib/schema.json`: structured data. The FAQ words are in `components/Questions.tsx` too, so change both together.
+- `app/globals.css`: colours and spacing are at the top.
+- `public/video/film.mp4` loads only when someone presses "Watch our film".
+
+## Going live
+
+1. Push to the `source` branch.
+2. GitHub Actions builds the site, checks it and puts the finished pages on `main` (`.github/workflows/deploy.yml`).
+3. Hostinger copies `main` into `public_html`.
+
+Never edit `main` by hand: the next deploy replaces it. To undo a bad change, revert it on `source` and push. `https://arquettedigital.com/version.txt` shows which commit is live. The earlier dark design is in the branch `old-home-dark`.
+
+Added to the package: `next.config.ts` (static export), `app/not-found.tsx`, `public/.htaccess` (https, non-www, 404 page, caching) and font preloading in `app/layout.tsx`.
+
+When a service page goes live, link its card in `components/Services.tsx` and add it to `app/sitemap.ts`.
 
 ```
 npm install
