@@ -1,4 +1,57 @@
-import ServicesScene from "./ServicesScene";
+import BeforeAfter from "./BeforeAfter";
+import { scenes } from "./ServiceScenes";
+
+type Service = { name: string; photo: string; /** a separate after photo; without it, the same photo is used twice */ two?: boolean; before: [string, string]; after: [string, string]; items: string[] };
+
+// before and after: the line under the photo, then a description of the photo
+const services: Service[] = [
+  {
+    name: "Business launch and company registration",
+    photo: "launch",
+    two: true,
+    before: ["An empty space, and no idea which paper comes first.", "A bare room full of building materials"],
+    after: ["Registered, branded and open for business.", "A finished cafe, ready for customers"],
+    items: ["Idea validation", "Private limited, LLP and OPC registration", "GST, PAN and trademark paperwork", "Business model and pricing", "Naming and brand identity", "Website and digital setup"],
+  },
+  {
+    name: "Branding, website development and business systems",
+    photo: "brand",
+    before: ["A blank screen. Customers cannot find you online.", "A laptop with a blank screen"],
+    after: ["A brand and website you are proud to share.", "The same laptop showing a finished website"],
+    items: ["Brand identity", "Company, clinic and retail websites", "E-commerce websites", "CRM setup", "Sales funnels and lead tracking"],
+  },
+  {
+    name: "Digital marketing services and growth",
+    photo: "market",
+    two: true,
+    before: ["A good place, but nobody knows about it.", "A quiet, dim restaurant"],
+    after: ["Enquiries coming in from more than one place.", "A restaurant glowing with warm lights as enquiries arrive"],
+    items: ["SEO, local SEO and AI search", "Google Ads and Meta ads", "Social media marketing and video", "Lead generation", "Conversion fixes", "Quarterly growth plans"],
+  },
+  {
+    name: "Market research and feasibility reports",
+    photo: "research",
+    before: ["Many areas to choose from, and only a guess.", "Bengaluru rooftops in dull light"],
+    after: ["Real research, and a clear choice of location.", "The same rooftops in colour, with one location marked"],
+    items: ["Demand and competitor study", "Location research", "Investment and cost planning", "Revenue and break-even", "Three-year financial model", "Risk check"],
+  },
+  {
+    name: "AI automation",
+    photo: "auto",
+    two: true,
+    before: ["Messages wait until you are free.", "A phone with a blank screen on a desk"],
+    after: ["Replies go out on their own, day and night.", "A glowing AI processor that answers a customer, saves the lead and books the visit"],
+    items: ["AI chat assistants", "Instant replies to new leads", "CRM and sales workflows", "SOPs and process automation"],
+  },
+  {
+    name: "Business audits, hiring and investor preparation",
+    photo: "audit",
+    two: true,
+    before: ["Papers everywhere, and no clear picture.", "A desk covered in crumpled paper"],
+    after: ["Clear numbers, ready for your team and investors.", "Tidy charts and reports on a desk"],
+    items: ["Business and marketing audits", "Hiring for the right roles", "Pitch deck and financial plan", "Investor introductions"],
+  },
+];
 
 export default function Services() {
   return (
@@ -7,90 +60,46 @@ export default function Services() {
         <h2 className="h">Business consulting services, from paperwork to growth</h2>
         <p>Use one service or all six. The same team handles every one, so you explain your business only once.</p>
       </div>
-      <div className="shapes">
-        <ServicesScene />
-        <div className="serv">
-          <details>
-            <summary>
-              <h3>Business launch and company registration</h3>
-              <span className="inc">What’s included</span>
-            </summary>
-            <ul>
-              <li>Idea validation</li>
-              <li>Private limited, LLP and OPC registration</li>
-              <li>GST, PAN and trademark paperwork</li>
-              <li>Business model and pricing</li>
-              <li>Naming and brand identity</li>
-              <li>Website and digital setup</li>
-            </ul>
-          </details>
-          <details>
-            <summary>
-              <h3>Branding, website development and business systems</h3>
-              <span className="inc">What’s included</span>
-            </summary>
-            <ul>
-              <li>Brand identity</li>
-              <li>Company, clinic and retail websites</li>
-              <li>E-commerce websites</li>
-              <li>CRM setup</li>
-              <li>Sales funnels and lead tracking</li>
-            </ul>
-          </details>
-          <details>
-            <summary>
-              <h3>Digital marketing services and growth</h3>
-              <span className="inc">What’s included</span>
-            </summary>
-            <ul>
-              <li>SEO, local SEO and AI search</li>
-              <li>Google Ads and Meta ads</li>
-              <li>Social media marketing and video</li>
-              <li>Lead generation</li>
-              <li>Conversion fixes</li>
-              <li>Quarterly growth plans</li>
-            </ul>
-          </details>
-          <details>
-            <summary>
-              <h3>Market research and feasibility reports</h3>
-              <span className="inc">What’s included</span>
-            </summary>
-            <ul>
-              <li>Demand and competitor study</li>
-              <li>Location research</li>
-              <li>Investment and cost planning</li>
-              <li>Revenue and break-even</li>
-              <li>Three-year financial model</li>
-              <li>Risk check</li>
-            </ul>
-          </details>
-          <details>
-            <summary>
-              <h3>AI automation</h3>
-              <span className="inc">What’s included</span>
-            </summary>
-            <ul>
-              <li>AI chat assistants</li>
-              <li>Instant replies to new leads</li>
-              <li>CRM and sales workflows</li>
-              <li>SOPs and process automation</li>
-            </ul>
-          </details>
-          <details>
-            <summary>
-              <h3>Business audits, hiring and investor preparation</h3>
-              <span className="inc">What’s included</span>
-            </summary>
-            <ul>
-              <li>Business and marketing audits</li>
-              <li>Hiring for the right roles</li>
-              <li>Pitch deck and financial plan</li>
-              <li>Investor introductions</li>
-            </ul>
-          </details>
-        </div>
+      <div className="serv">
+        {services.map((s) => (
+          <article key={s.name}>
+            <figure>
+              <div className="ba">
+                {(["before", "after"] as const).map((when) => {
+                  const file = `/img/before-after/${s.photo}${s.two ? `-${when}` : ""}`;
+                  return (
+                    <div className={when} key={when}>
+                      <div>
+                        <img src={`${file}.webp`} srcSet={`${file}-s.webp 760w, ${file}.webp 1240w`} sizes="(max-width: 940px) 92vw, 46vw" width={1240} height={930} alt={`${when === "before" ? "Before" : "After"}: ${s[when][1]}`} loading="lazy" />
+                        {when === "after" && <div className="fx" aria-hidden="true">{scenes[s.photo]}</div>}
+                      </div>
+                    </div>
+                  );
+                })}
+                <b className="tag" aria-hidden="true">Before</b>
+                <b className="tag now" aria-hidden="true">After</b>
+                <input type="range" min="0" max="100" defaultValue="100" aria-label={`Compare before and after: ${s.name}`} />
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#111" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </i>
+              </div>
+              <figcaption>
+                <p><b>Before</b>{s.before[0]}</p>
+                <p><b>After</b>{s.after[0]}</p>
+              </figcaption>
+            </figure>
+            <details>
+              <summary>
+                <h3>{s.name}</h3>
+                <span className="inc">What’s included</span>
+              </summary>
+              <ul>{s.items.map((item) => <li key={item}>{item}</li>)}</ul>
+            </details>
+          </article>
+        ))}
       </div>
+      <p className="note">The photos are examples. The website on the laptop is one we worked on, for EasyRobotics.</p>
+      <BeforeAfter />
     </section>
   );
 }
