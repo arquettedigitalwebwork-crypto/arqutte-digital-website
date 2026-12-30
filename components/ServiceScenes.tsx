@@ -4,13 +4,12 @@ const Tick = () => (
 );
 const pin = "M0 0C-5 -13 -17 -20 -17 -34a17 17 0 0 1 34 0C17 -20 5 -13 0 0Z";
 
-// light runs along these: the first goes from the question into the AI, the others lead out of it
-const wires = [
-  "M150 66V104Q150 120 166 120H292Q308 120 308 136V177",
-  "M308 277V372",
-  "M258 205H196Q184 205 184 193V172Q184 160 172 160H-10", "M258 250H200Q188 250 188 262V290Q188 302 176 302H-10",
-  "M358 205H424Q436 205 436 193V152Q436 140 448 140H626", "M358 227H626", "M358 250H420Q432 250 432 262V290Q432 302 444 302H626",
-];
+const Cross = () => (
+  <svg className="tick" viewBox="0 0 26 26"><rect width={26} height={26} rx="8" fill="#57544f" /><path d="M8 8l10 10M18 8L8 18" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" /></svg>
+);
+const Phone = ({ status, children }: { status: string; children: React.ReactNode }) => (
+  <div className="phone"><div><p className="who"><b>Your business</b>{status}</p>{children}</div></div>
+);
 
 export const scenes: Record<string, React.ReactNode> = {
   // the registration papers arrive and are ticked
@@ -42,24 +41,26 @@ export const scenes: Record<string, React.ReactNode> = {
       <p className="spot">The right location</p>
     </>
   ),
-  // a question goes into the AI; the answer, the saved lead and the booking come out
+  // the shop is closed and a customer writes: without AI nobody answers, with AI the visit gets booked
+  "auto-before": (
+    <div className="chat no">
+      <Phone status="Closed for the night">
+        <p>Can I visit tomorrow?<small>9:40 pm</small></p>
+        <p>Hello, anyone there?<small>9:55 pm</small></p>
+        <p>OK, I’ll try another place<small>10:20 pm</small></p>
+      </Phone>
+      <div className="ends"><p><Cross />Customer lost</p></div>
+    </div>
+  ),
   auto: (
-    <div className="ai">
-      <svg className="map" viewBox="0 0 616 462" preserveAspectRatio="xMidYMid slice">
-        <defs><radialGradient id="ai-glow"><stop stopColor="#FF5B1E" stopOpacity=".75" /><stop offset=".45" stopColor="#FF5B1E" stopOpacity=".28" /><stop offset="1" stopColor="#FF5B1E" stopOpacity="0" /></radialGradient></defs>
-        <circle className="glow" cx="308" cy="227" r="215" fill="url(#ai-glow)" />
-        {wires.map((d) => <g key={d}><path className="wire" d={d} /><path className="pulse" d={d} pathLength={100} /></g>)}
-        <g className="chip">
-          <rect x="258" y="177" width="100" height="100" rx="24" />
-          <text x="307" y="246" textAnchor="middle">AI</text>
-        </g>
-      </svg>
-      <p className="asks">Hi, are you open on Sunday?</p>
-      <div className="out">
-        <p>Yes, 10 am to 2 pm. Shall I book a visit?</p>
-        <p><Tick />Lead saved in CRM</p>
-        <p><Tick />Visit booked</p>
-      </div>
+    <div className="chat">
+      <Phone status="Closed, AI is replying">
+        <p>Can I visit tomorrow?<small>9:40 pm</small></p>
+        <p className="me"><b>AI</b>Yes! 11 am or 4 pm?</p>
+        <p>11 am, please</p>
+        <p className="me">Booked. See you at 11 am</p>
+      </Phone>
+      <div className="ends"><p><Tick />Lead saved</p><p><Tick />Visit booked</p></div>
     </div>
   ),
   // the review is ticked off

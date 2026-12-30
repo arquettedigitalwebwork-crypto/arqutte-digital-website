@@ -38,9 +38,8 @@ const services: Service[] = [
   {
     name: "AI automation",
     photo: "auto",
-    two: true,
-    before: ["Messages wait until you are free.", "A phone with a blank screen on a desk"],
-    after: ["Replies go out on their own, day and night.", "A glowing AI processor that answers a customer, saves the lead and books the visit"],
+    before: ["A customer writes at night. Nobody replies, so they go elsewhere.", "A lit Closed sign at night. A customer sends three messages and gets no reply"],
+    after: ["AI replies at once, saves the lead and books the visit.", "The same Closed sign. The AI assistant answers the customer and books a visit"],
     items: ["AI chat assistants", "Instant replies to new leads", "CRM and sales workflows", "SOPs and process automation"],
   },
   {
@@ -71,7 +70,7 @@ export default function Services() {
                     <div className={when} key={when}>
                       <div>
                         <img src={`${file}.webp`} srcSet={`${file}-s.webp 760w, ${file}.webp 1240w`} sizes="(max-width: 940px) 92vw, 46vw" width={1240} height={930} alt={`${when === "before" ? "Before" : "After"}: ${s[when][1]}`} loading="lazy" />
-                        {when === "after" && <div className="fx" aria-hidden="true">{scenes[s.photo]}</div>}
+                        {(when === "after" || scenes[`${s.photo}-before`]) && <div className="fx" aria-hidden="true">{scenes[when === "after" ? s.photo : `${s.photo}-before`]}</div>}
                       </div>
                     </div>
                   );
@@ -98,7 +97,7 @@ export default function Services() {
           </article>
         ))}
       </div>
-      <p className="note">The photos are examples. The website on the laptop is one we worked on, for EasyRobotics.</p>
+      <p className="note">The photos and chats are examples. The website on the laptop is one we worked on, for EasyRobotics.</p>
       <BeforeAfter />
     </section>
   );
