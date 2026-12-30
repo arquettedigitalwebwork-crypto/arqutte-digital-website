@@ -24,7 +24,9 @@ She walks in from the right, greets, gives a tour of the page, answers questions
 
 - What she knows and the tour texts: `lib/maya.ts`. Change it when the page's words change. FAQ answers come from `lib/schema.json`.
 - Window, tour and booking: `components/Maya.tsx`, `components/maya.css`. Movement: `lib/maya-actor.ts`. Voice and microphone: `lib/maya-voice.ts`.
+- Her lines are recorded in `public/voice/maya/`. The file name comes from the exact words (`clip()` in `lib/maya.ts`), and `lib/maya-clips.json` lists the files. If you change a line, record it again. Until then, the visitor's browser reads it in its own voice.
 - Pictures: `public/img/maya/`. To remove her, delete `<Assistant />` from `app/page.tsx`.
+- Made with Microsoft Rocketbox avatars (MIT licence) and the Kokoro-82M speech model (Apache 2.0 licence). She is not a real person.
 
 Added to the package: `next.config.ts` (static export), `app/not-found.tsx`, `public/.htaccess` (https, non-www, 404 page, caching) and font preloading in `app/layout.tsx`.
 

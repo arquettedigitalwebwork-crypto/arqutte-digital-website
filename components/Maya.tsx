@@ -1,8 +1,8 @@
 "use client";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { FIRST, HELLO, START, STOPS, TOPICS, WELCOME, amount, breakEven, find, isBooking, isTour, reply, rupees, wa, type Do, type Option, type Reply } from "@/lib/maya";
+import { FIRST, HELLO, LOSS, SAY, START, STOPS, TOPICS, WELCOME, amount, breakEven, find, isBooking, isTour, reply, rupees, wa, type Do, type Option, type Reply } from "@/lib/maya";
 import { Actor } from "@/lib/maya-actor";
-import { canListen, canSpeak, hush, listen, speak } from "@/lib/maya-voice";
+import { canListen, canSpeak, hush, listen, speak, speaking, unlock } from "@/lib/maya-voice";
 import "./maya.css";
 
 type Line = { id: number; me?: boolean; text: string; options?: Option[] };
@@ -13,7 +13,7 @@ type Box = { left: number; top: number; right: number; bottom: number; weight?: 
 const EDGE = 20, PANEL = 392;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const small = () => innerWidth < 760;
-const height = () => (innerHeight < 480 ? 130 : small() ? 150 : Math.max(190, Math.min(270, Math.round((innerHeight * 0.36) / 5) * 5)));
+const height = () => (innerHeight < 480 ? 130 : small() ? 165 : Math.max(200, Math.min(310, Math.round((innerHeight * 0.4) / 5) * 5)));
 const overlap = (a: Box, list: Box[]) => list.reduce((n, b) => n + (b.weight ?? 1) * Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)), 0);
 
 // The 12 steps stay pinned to the screen while the page scrolls past
@@ -35,7 +35,7 @@ function controls(y = scrollY): Box[] {
       const press = e.matches(touch), range = document.createRange();
       if (!press) range.selectNodeContents(e);
       const r = (press ? e : range).getBoundingClientRect(), shift = pin?.contains(e) ? -pinTop : scrollY - y;
-      return { left: r.left - 6, right: r.right + 6, top: r.top + shift - 6, bottom: r.bottom + shift + 6, weight: press ? 3 : 1 };
+      return { left: r.left - 6, right: r.right + 6, top: r.top + shift - 6, bottom: r.bottom + shift + 6, weight: press ? 3 : e.matches(".count") ? 5 : 1 };
     })
     .filter((r) => r.bottom > 0 && r.top < innerHeight && r.right > r.left);
 }
@@ -71,10 +71,10 @@ export default function Maya() {
   /* ---------- speaking ---------- */
   const mouth = (on: boolean) => { setTalking(on); actor.current?.talk(on); };
   const quiet = useCallback(() => { hush(); mouth(false); }, []);
-  const say = useCallback((words: string, then?: (heard: boolean) => void) => {
+  const say = useCallback((words: string | string[], then?: (heard: boolean) => void) => {
     hush();
     const mine = turn.current;
-    const mime = () => { mouth(true); setTimeout(() => mine === turn.current && !(canSpeak() && speechSynthesis.speaking) && mouth(false), Math.min(2600, 500 + words.length * 22)); then?.(false); };
+    const mime = () => { mouth(true); setTimeout(() => mine === turn.current && !(speaking()) && mouth(false), Math.min(2600, 500 + String(words).length * 22)); then?.(false); };
     if (!loud.current) return mime();
     speak(words, () => mouth(true), (heard) => { if (mine !== turn.current) return; if (!heard) return mime(); mouth(false); then?.(true); });
   }, []);
@@ -143,7 +143,7 @@ export default function Maya() {
       begin = scrollY || 0.001;
       setHello(true);
       addEventListener("scroll", scrolled, { passive: true });
-      await a.wave();
+      await a.greet();
       if (mine === turn.current) bored = setTimeout(() => mine === turn.current && !root.current?.contains(document.activeElement) && leave(), 18000);
     })();
     const gone = () => document.hidden && quiet();
@@ -214,7 +214,7 @@ export default function Maya() {
     for (let n = 0; n < 24 && Math.abs(scrollY - y) > 4; n++) await wait(80);
     if (!(await arrive) || mine !== turn.current) return;
     setTour(i);
-    if (i === STOPS.length - 1) a.wave();
+    if (i === STOPS.length - 1) a.greet();
     say(stop.say, async (heard) => {
       if (!heard || i === STOPS.length - 1) return;
       await wait(1300);
@@ -237,7 +237,7 @@ export default function Maya() {
     await wait(pause);
     setTyping(false);
     add(r);
-    if (mine === turn.current) say(r.text);
+    if (mine === turn.current) say(r.voice ?? r.text);
   }, [say]);
 
   const show = (first = true) => {
@@ -288,12 +288,12 @@ export default function Maya() {
   const QUESTION = (f: Booking | Sums): Reply => {
     const chips = (names: string[]): Option[] => names.map((n) => ({ label: n, do: { ask: n } }));
     if (f.kind === "numbers")
-      return { costs: { text: "What are your monthly costs? Add up rent, salaries and bills. For example: 2.5 lakh." }, price: { text: `Costs of ${rupees(f.costs ?? 0)} a month. What is the price of one sale?` }, unit: { text: "And what does that one sale cost you?" } }[f.at];
+      return { costs: { text: SAY.costs }, price: { text: `Costs of ${rupees(f.costs ?? 0)} a month. What is the price of one sale?`, voice: [SAY.price] }, unit: { text: SAY.unit } }[f.at];
     return {
-      name: { text: "The first call is free and takes 30 minutes. What is your name?" },
-      business: { text: `Nice to meet you, ${f.name}. What is your business name and area? If it’s new, tell me the idea.`, options: chips(["Skip"]) },
-      topic: { text: "Where are you starting from?", options: chips(TOPICS) },
-      when: { text: "When would you like the call? The team will confirm the time with you.", options: chips(["Today", "Tomorrow", "This week", "Any time"]) },
+      name: { text: SAY.name },
+      business: { text: `Nice to meet you, ${f.name}. What is your business name and area? If it’s new, tell me the idea.`, voice: [SAY.business], options: chips(["Skip"]) },
+      topic: { text: SAY.topic, options: chips(TOPICS) },
+      when: { text: SAY.when, options: chips(["Today", "Tomorrow", "This week", "Any time"]) },
     }[f.at];
   };
   const begin = (f: Booking | Sums) => { flow.current = f; tell(QUESTION(f)); };
@@ -301,20 +301,21 @@ export default function Maya() {
 
   const step = (said: string) => {
     const f = flow.current!;
-    if (/^(cancel|stop|exit|never ?mind|not now|leave it)\b/i.test(said)) { flow.current = null; return tell({ text: "No problem, I’ve stopped. What else can I help with?", options: START }); }
+    if (/^(cancel|stop|exit|never ?mind|not now|leave it)\b/i.test(said)) { flow.current = null; return tell({ text: SAY.stopped, options: START }); }
     const asks = /\?\s*$|^(what|how|where|who|when|why|do you|can you|is|are)\b/i.test(said) && find(said);
-    if (asks) return tell({ text: `${asks.text}\n\nNow, back to it. ${QUESTION(f).text}`, options: QUESTION(f).options });
+    if (asks) return tell({ text: `${asks.text}\n\n${SAY.back} ${QUESTION(f).text}`, voice: [asks.text, SAY.back, ...(QUESTION(f).voice ?? [QUESTION(f).text])], options: QUESTION(f).options });
     if (f.kind === "numbers") {
       const n = amount(said);
-      if (n === null || (n === 0 && f.at !== "unit")) return tell({ text: "Please type a number, for example 2.5 lakh or 250000." });
+      if (n === null || (n === 0 && f.at !== "unit")) return tell({ text: SAY.number });
       if (f.at === "costs") { f.costs = n; f.at = "price"; return tell(QUESTION(f)); }
       if (f.at === "price") { f.price = n; f.at = "unit"; return tell(QUESTION(f)); }
       flow.current = null;
-      return tell({ text: breakEven(f.costs!, f.price!, n), options: [{ label: "Get my feasibility report", do: { go: "book", topic: "I want a feasibility report" } }, { label: "Try other numbers", do: { run: "numbers" } }, { label: "See the sliders", do: { go: "#numbers" } }] });
+      const sum = breakEven(f.costs!, f.price!, n);
+      return tell({ text: sum, voice: sum === LOSS ? undefined : [SAY.result], options: [{ label: "Get my feasibility report", do: { go: "book", topic: "I want a feasibility report" } }, { label: "Try other numbers", do: { run: "numbers" } }, { label: "See the sliders", do: { go: "#numbers" } }] });
     }
     if (f.at === "name") {
       const name = said.replace(/^(hi|hello|hey)[,!\s]+/i, "").replace(/^(my name is|i am|i['’]m|this is|it['’]s|name is)\s+/i, "").replace(/[.!]+$/, "").trim().slice(0, 60);
-      if (!/\p{L}{2}/u.test(name)) return tell({ text: "Sorry, I didn’t catch your name. Could you type it again?" });
+      if (!/\p{L}{2}/u.test(name)) return tell({ text: SAY.again });
       f.name = name === name.toLowerCase() ? name.replace(/(^|\s)\p{Ll}/gu, (c) => c.toUpperCase()) : name;
       f.at = "business";
     } else if (f.at === "business") { f.business = /^skip$/i.test(said) ? "" : said.slice(0, 160); f.at = f.topic ? "when" : "topic"; }
@@ -322,7 +323,7 @@ export default function Maya() {
     else {
       flow.current = null;
       const note = [`Hello Arquette Digital, I am ${f.name}.`, f.business && `Business: ${f.business}`, f.topic, `Preferred time for the free call: ${said.slice(0, 80)}`, "Booked via Maya, the website assistant"].filter(Boolean).join("\n");
-      return tell({ text: `Your message is ready, ${f.name}:\n\n${note}\n\nTap the button, then press send in WhatsApp. That books your request.`, options: [{ label: "Send on WhatsApp", do: { href: wa(note) } }, { label: "Start again", do: { run: "book" } }] });
+      return tell({ text: `Your message is ready, ${f.name}:\n\n${note}\n\nTap the button, then press send in WhatsApp. That books your request.`, voice: [SAY.sent], options: [{ label: "Send on WhatsApp", do: { href: wa(note) } }, { label: "Start again", do: { run: "book" } }] });
     }
     tell(QUESTION(f));
   };
@@ -335,7 +336,7 @@ export default function Maya() {
     setText("");
     if (flow.current) return step(q);
     if (isBooking(q)) return book();
-    if (isTour(q)) return tell({ text: "Come with me!" }, 200).then(() => wait(700)).then(() => { setOpen(false); visit(0); });
+    if (isTour(q)) return tell({ text: SAY.come }, 200).then(() => wait(700)).then(() => { setOpen(false); visit(0); });
     tell(reply(q));
   };
   const act = (d: Do) => {
@@ -375,7 +376,7 @@ export default function Maya() {
         stopEar.current = null;
         if (sent || problem === "aborted") return;
         if (last) return hear(last);
-        tell({ text: problem === "not-allowed" || problem === "service-not-allowed" ? "I can’t use the microphone. Please allow it in your browser, or type your question." : "I didn’t hear anything. Please try again, or type your question." }, 100);
+        tell({ text: problem === "not-allowed" || problem === "service-not-allowed" ? SAY.mic : SAY.silent }, 100);
       },
     );
   };
@@ -393,7 +394,7 @@ export default function Maya() {
   const last = lines.length - 1;
 
   return (
-    <div className="my" ref={root} data-stage="0">
+    <div className="my" ref={root} data-stage="0" onPointerDownCapture={unlock} onKeyDownCapture={unlock}>
       <div className="my-body" ref={box} hidden={!stage}>
         <canvas ref={canvas} aria-hidden="true" />
         {!open && <button type="button" onClick={() => show()} aria-label="Chat with Maya" />}

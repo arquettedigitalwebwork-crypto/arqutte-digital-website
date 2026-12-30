@@ -9,7 +9,8 @@ export type Do =
   | { href: string }
   | { run: "tour" | "book" | "numbers" | "film" };
 export type Option = { label: string; do: Do };
-export type Reply = { text: string; options?: Option[] };
+/** `voice` is what she says aloud when the text has a name or a number in it. */
+export type Reply = { text: string; voice?: string[]; options?: Option[] };
 
 const graph = schema["@graph"] as { "@type": string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[] }[];
 const faqs = graph.find((x) => x["@type"] === "FAQPage")?.mainEntity ?? [];
@@ -73,13 +74,13 @@ const service = (i: number, options: Option[] = []): Reply => ({
 
 /** Good morning, afternoon or evening, by the visitor's own clock. */
 export const daytime = (h = new Date().getHours()) => (h < 5 || h >= 17 ? "Good evening" : h < 12 ? "Good morning" : "Good afternoon");
-export const HELLO = () => `Namaste, ${daytime().toLowerCase()}! I’m Maya.`;
+export const HELLO = (h?: number) => `Namaste, ${daytime(h).toLowerCase()}! I’m Maya.`;
 export const WELCOME = "Welcome to Arquette Digital. Shall I show you around?";
-export const FIRST = () => `${HELLO()} I’m Arquette Digital’s virtual assistant. Ask me anything about this website, or pick one of these.`;
+export const FIRST = (h?: number) => `${HELLO(h)} I’m Arquette Digital’s virtual assistant. Ask me anything about this website, or pick one of these.`;
 
 // The first rule that scores highest answers. Longer matches score more than short ones.
 type Rule = { on: RegExp; weight?: number; reply: (q: string) => Reply };
-const RULES: Rule[] = [
+export const RULES: Rule[] = [
   { on: /\b(hi+|hello|hey+|namaste|namaskara?m?|good (morning|afternoon|evening)|vanakkam)\b/, weight: 1, reply: () => ({ text: `${daytime()}! How can I help you today?`, options: START }) },
   { on: /\bhow are you|how r u|kaise ho|how do you do\b/, weight: 6, reply: () => ({ text: "I’m doing great, thank you for asking! What are you planning: a new business, an investment, or growing one you already run?", options: [ask("A new idea", "I have a business idea"), ask("An investment", "I have money to invest"), ask("I run a business", "I have a business")] }) },
   { on: /\b(thanks?|thank you|thx|dhanyavad|great|awesome|super|nice)\b/, weight: 1, reply: () => ({ text: "You’re welcome! Anything else you would like to know?", options: [TOUR, BOOK] }) },
@@ -166,7 +167,7 @@ export function find(question: string): Reply | null {
 }
 export const reply = (question: string): Reply =>
   find(question) ?? {
-    text: "I can’t find that on this website, so I won’t guess. The team can answer it. Shall I send your question to them on WhatsApp?",
+    text: UNKNOWN,
     options: [link("Send my question", wa(`Hello Arquette Digital, I have a question: ${question}`)), ask("See all services", "What services do you offer?"), BOOK],
   };
 
@@ -179,8 +180,9 @@ export function amount(text: string): number | null {
 }
 export const rupees = (n: number) => "₹" + n.toLocaleString("en-IN");
 /** The same sum as the planner on the page. */
+export const LOSS = "With those numbers you lose money on each sale. Raise the price or cut the cost.";
 export function breakEven(costs: number, price: number, unit: number): string {
-  if (price <= unit) return "With those numbers you lose money on each sale. Raise the price or cut the cost.";
+  if (price <= unit) return LOSS;
   const n = Math.ceil(costs / (price - unit));
   return `You need ${n.toLocaleString("en-IN")} sales a month to break even. That is about ${Math.ceil(n / 26).toLocaleString("en-IN")} a day over 26 days.\n\nThis is a simple estimate before tax and loan payments. The full report also checks demand, competitors, location and risk.`;
 }
@@ -197,6 +199,43 @@ export const STOPS: { at: string; title: string; say: string }[] = [
   { at: "#questions", title: "Questions", say: "Common questions are answered here, like cost and how long marketing takes. You can also ask me." },
   { at: "#contact", title: "Your turn", say: "That’s the tour! Fill in this form, or tell me a few details and I’ll prepare your message for you." },
 ];
+
+/** Lines she says that are not answers: greetings, questions and small replies. */
+export const SAY = {
+  result: "Here is your result. This many sales a month will cover your costs. It is a simple estimate, before tax and loan payments.",
+  price: "Got it. What is the price of one sale?",
+  unit: "And what does that one sale cost you?",
+  costs: "What are your monthly costs? Add up rent, salaries and bills. For example: 2.5 lakh.",
+  name: "The first call is free and takes 30 minutes. What is your name?",
+  business: "Nice to meet you! What is your business name and area? If it’s new, tell me the idea.",
+  topic: "Where are you starting from?",
+  when: "When would you like the call? The team will confirm the time with you.",
+  sent: "Your message is ready! Tap the button, then press send in WhatsApp. That books your request.",
+  back: "Now, back to it.",
+  stopped: "No problem, I’ve stopped. What else can I help with?",
+  number: "Please type a number, for example 2.5 lakh or 250000.",
+  again: "Sorry, I didn’t catch your name. Could you type it again?",
+  come: "Come with me!",
+  mic: "I can’t use the microphone. Please allow it in your browser, or type your question.",
+  silent: "I didn’t hear anything. Please try again, or type your question.",
+};
+export const UNKNOWN = "I can’t find that on this website, so I won’t guess. The team can answer it. Shall I send your question to them on WhatsApp?";
+const times = [9, 14, 19];
+/** Every fixed line, for the recording script. */
+export const LINES = () => [
+  ...new Set([
+    ...STOPS.map((s) => s.say), ...Object.values(SAY), UNKNOWN, LOSS,
+    ...times.map((h) => FIRST(h)), ...times.map((h) => `${daytime(h)}! How can I help you today?`),
+    ...RULES.flatMap((r) => ["", "investor"].map((q) => r.reply(q).text)),
+    ...STEPS.map((_, i) => find(`step ${i + 1}`)!.text),
+  ]),
+];
+/** The file name of a recorded line. */
+export const clip = (text: string) => {
+  let h = 2166136261;
+  for (const c of text) h = Math.imul(h ^ c.codePointAt(0)!, 16777619);
+  return (h >>> 0).toString(36);
+};
 
 /** What the voice should say: no symbols, and phone numbers digit by digit. */
 export const spoken = (t: string) =>
