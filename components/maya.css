@@ -1,0 +1,32 @@
+.my{position:fixed;inset:0;z-index:45;pointer-events:none;font-size:16px;line-height:1.45}
+.my button,.my a,.my input,.my-bubble,.my-panel{pointer-events:auto}
+.my-body{position:absolute;left:0;bottom:var(--floor,0);transition:bottom .5s var(--ease);height:var(--tall,240px);aspect-ratio:264/440;will-change:transform;opacity:var(--fade,1)}.my-body[hidden]{display:none}
+.my-body canvas{position:relative;display:block;width:100%;height:100%}
+.my-body:before{content:"";position:absolute;left:18%;right:18%;bottom:1.5%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(30,20,12,.34),rgba(30,20,12,0))}
+.my-body button{position:absolute;left:24%;right:24%;top:2%;bottom:2%;border-radius:40px}
+/* speech bubble */
+.my-bubble{position:absolute;width:min(312px,calc(100vw - 24px));padding:18px 18px 16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(20,16,10,.07),0 20px 50px rgba(30,24,18,.2);animation:my-pop .34s var(--ease) both;transform-origin:100% 70%}
+.my-bubble[data-side=right]{transform-origin:0 70%}.my-bubble[data-side=top]{transform-origin:var(--tail) 100%}.my-bubble:focus{outline:0}.my-bubble:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.my-bubble:after{content:"";position:absolute;width:16px;height:16px;background:#fff;bottom:34px;transform:rotate(45deg);border-radius:3px}.my-bubble[data-side=left]:after{right:-6px;box-shadow:1px -1px 0 rgba(20,16,10,.07)}.my-bubble[data-side=right]:after{left:-6px;box-shadow:-1px 1px 0 rgba(20,16,10,.07)}.my-bubble[data-side=top]:after{left:calc(var(--tail) - 8px);bottom:-6px;box-shadow:1px 1px 0 rgba(20,16,10,.07)}
+.my-bubble b{display:block;font:600 19px/1.2 Mont,system-ui,sans-serif;letter-spacing:-.03em;padding-right:36px;margin-bottom:6px}.my-bubble p{color:var(--soft)}
+.my-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.my-row .btn{min-height:44px;padding:0 16px;border-radius:13px;font-size:16px}.my-count{margin-left:auto;color:var(--soft);font-size:15px}
+.my-icon{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--ink);transition:background .2s}.my-icon:hover{background:var(--mist)}.my-icon svg{width:21px}.my-x{position:absolute;right:8px;top:8px}
+/* chat window */
+.my-panel{position:absolute;right:20px;bottom:20px;width:392px;height:min(640px,calc(100dvh - 108px));display:flex;flex-direction:column;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(20,16,10,.07),0 30px 80px rgba(30,24,18,.26);overflow:hidden;animation:my-pop .34s var(--ease) both;transform-origin:100% 100%}.my-panel:focus{outline:0}
+.my-top{display:flex;align-items:center;gap:4px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--line)}.my-top p{margin:0 auto 0 10px;line-height:1.2}.my-top b{display:block;font:600 19px/1.2 Mont,system-ui,sans-serif;letter-spacing:-.03em}.my-top span{font-size:15px;color:var(--soft)}
+.my-face{flex:none;width:52px;height:52px;border-radius:50%;background:#ffe3d6 url(/img/maya/face.webp) 0 0/800% 200%}
+.my-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:12px}.my-log:focus-visible{outline-offset:-4px;border-radius:12px}
+.my-line{max-width:92%;align-self:flex-start;animation:my-pop .28s var(--ease) both;transform-origin:0 100%}.my-line p{white-space:pre-line;overflow-wrap:anywhere;padding:12px 16px;border-radius:20px 20px 20px 6px;background:var(--mist)}
+.my-line.me{align-self:flex-end;max-width:84%;transform-origin:100% 100%}.my-line.me p{background:var(--ink);color:#fff;border-radius:20px 20px 6px 20px}
+.my-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.my-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #cfcbc3;text-align:left;text-decoration:none;font-weight:500;line-height:1.2;transition:background .2s,box-shadow .2s}.my-chip:hover{background:#fff1ea;box-shadow:inset 0 0 0 1.5px var(--rust)}.my-chip[href*="wa.me"]{background:var(--hot);box-shadow:none;color:#111}.my-chip[href*="wa.me"]:hover{background:#ff7440}
+.my-line .my-dots{display:flex;gap:5px;padding:17px 18px}.my-dots i{width:7px;height:7px;border-radius:50%;background:#8a857c;animation:my-dot 1s infinite}.my-dots i:nth-child(2){animation-delay:.15s}.my-dots i:nth-child(3){animation-delay:.3s}
+.my-panel form{display:flex;align-items:center;gap:4px;margin:0 12px;padding:5px;border-radius:18px;box-shadow:inset 0 0 0 1.5px #8a857c}.my-panel form:focus-within{box-shadow:inset 0 0 0 2.5px var(--rust)}.my-panel form input{flex:1;width:auto;min-width:0;height:44px;min-height:0;margin:0;padding:0 6px 0 12px;border:0;border-radius:0;box-shadow:none;background:none;outline:0;font-size:17px}.my-panel input::placeholder{color:#6b675f}
+.my-icon.go{background:var(--hot)}.my-icon.go:hover{background:#ff7440}.my-icon[aria-label^=Speak][aria-pressed=true]{background:#111;color:#fff;animation:my-ear 1.2s infinite}
+.my-panel small{padding:9px 18px 13px;font-size:14px;color:var(--soft);text-align:center}
+/* button when she has walked off */
+.my-dock{position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;min-height:64px;padding:6px 22px 6px 6px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(20,16,10,.07),0 14px 36px rgba(30,24,18,.22);font-weight:500;transform:translateY(var(--up,0));transition:transform .35s var(--ease),box-shadow .2s;animation:my-in .4s var(--ease) backwards}.my-dock:hover{box-shadow:0 0 0 2px var(--hot),0 14px 36px rgba(30,24,18,.26)}
+@keyframes my-pop{from{opacity:0;transform:scale(.9)}}@keyframes my-in{from{opacity:0;transform:translateX(90px)}}@keyframes my-dot{30%{transform:translateY(-5px)}60%{transform:none}}@keyframes my-ear{50%{box-shadow:0 0 0 7px rgba(194,65,12,.2)}}
+@media (max-width:759px){.my-dock{right:14px;bottom:14px;padding:5px;gap:0;min-height:0}.my-dock span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.my-panel{left:8px;right:8px;width:auto;bottom:calc(8px + var(--under,0px));height:min(600px,calc(var(--room,100dvh) - 84px));border-radius:26px}}
+@media (max-width:359px){.my-bubble{padding:15px 14px 13px}.my-bubble b{font-size:17px}.my-row{gap:6px}.my-row .btn{padding:0 11px;font-size:15px}.my-panel small{padding-inline:8px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.my *,.my *:before{animation:none!important;transition:none!important}}
+@media print{.my{display:none}}

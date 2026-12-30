@@ -18,6 +18,14 @@ Next.js 16 (App Router) with `output: "export"`: `npm run build` writes plain fi
 
 Never edit `main` by hand: the next deploy replaces it. To undo a bad change, revert it on `source` and push. `https://arquettedigital.com/version.txt` shows which commit is live. The earlier dark design is in the branch `old-home-dark`.
 
+## Maya, the assistant
+
+She walks in from the right, greets, gives a tour of the page, answers questions and prepares a WhatsApp message for the free call. She loads after the page, uses no outside service and saves no chats.
+
+- What she knows and the tour texts: `lib/maya.ts`. Change it when the page's words change. FAQ answers come from `lib/schema.json`.
+- Window, tour and booking: `components/Maya.tsx`, `components/maya.css`. Movement: `lib/maya-actor.ts`. Voice and microphone: `lib/maya-voice.ts`.
+- Pictures: `public/img/maya/`. To remove her, delete `<Assistant />` from `app/page.tsx`.
+
 Added to the package: `next.config.ts` (static export), `app/not-found.tsx`, `public/.htaccess` (https, non-www, 404 page, caching) and font preloading in `app/layout.tsx`.
 
 When a service page goes live, link its card in `components/Services.tsx` and add it to `app/sitemap.ts`.

@@ -13,6 +13,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Film from "@/components/Film";
 import Interactions from "@/components/Interactions";
+import Assistant from "@/components/Assistant";
 import schema from "@/lib/schema.json";
 
 export default function Home() {
@@ -39,6 +40,7 @@ export default function Home() {
       <Footer />
       <Film />
       <Interactions />
+      <Assistant />
     </>
   );
 }

@@ -3,7 +3,7 @@ export default function About() {
     <>
       <section className="about wrap" id="about">
         <figure>
-          <img src="/img/founder.webp" width={620} height={775} alt="Akash O M, founder of Arquette Digital" loading="lazy" />
+          <img src="/img/founder-colour.webp" width={620} height={775} alt="Akash O M, founder of Arquette Digital" loading="lazy" />
           <figcaption>
             <b>Akash O M</b>
             <span>Founder</span>
