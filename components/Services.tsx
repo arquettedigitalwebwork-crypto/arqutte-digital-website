@@ -8,11 +8,7 @@ export default function Services() {
         </div>
         <div className="bento">
           <article className="tile s5">
-            <div className="vis papers" aria-hidden="true">
-              <i>GST</i>
-              <i>LLP</i>
-              <i>Private Limited</i>
-            </div>
+            <img className="vis" src="/img/services/launch.webp" width={1100} height={800} alt="" loading="lazy" />
             <h3>Business launch and company registration</h3>
             <details className="inc">
               <summary>
@@ -28,7 +24,7 @@ export default function Services() {
               </ul>
             </details>
           </article>
-          <article className="tile s7 film">
+          <article className="tile film s7">
             <video
               src="/video/site.mp4"
               poster="/video/site.webp"
@@ -57,7 +53,7 @@ export default function Services() {
               </ul>
             </details>
           </article>
-          <article className="tile s7 film">
+          <article className="tile film s7">
             <video
               src="/video/crew.mp4"
               poster="/video/crew.webp"
@@ -87,25 +83,8 @@ export default function Services() {
               </ul>
             </details>
           </article>
-          <article className="tile s5">
-            <div className="vis" aria-hidden="true">
-              <svg className="map" viewBox="0 0 400 200">
-                <g fill="none" stroke="#d9d6d0" strokeWidth="9" strokeLinecap="round">
-                  <path d="M-10 60C90 40 150 90 250 66S380 60 420 30"></path>
-                  <path d="M60 -10C80 60 60 130 110 210"></path>
-                  <path d="M300 -10C280 70 330 130 310 210"></path>
-                  <path d="M-10 160C120 130 220 170 420 140"></path>
-                </g>
-                <circle className="ring" cx="196" cy="112" r="70"></circle>
-                <circle className="ring b" cx="196" cy="112" r="42"></circle>
-                <circle cx="196" cy="112" r="11" fill="#FF5B1E"></circle>
-                <g fill="#111">
-                  <circle cx="112" cy="74" r="6"></circle>
-                  <circle cx="268" cy="150" r="6"></circle>
-                  <circle cx="322" cy="70" r="6"></circle>
-                </g>
-              </svg>
-            </div>
+          <article className="tile s5 warm">
+            <img className="vis" src="/img/services/market.webp" width={1100} height={800} alt="" loading="lazy" />
             <h3>Market research and feasibility reports</h3>
             <details className="inc">
               <summary>
@@ -122,11 +101,7 @@ export default function Services() {
             </details>
           </article>
           <article className="tile s6">
-            <div className="vis chat" aria-hidden="true">
-              <p>Hi, are you open on Sunday?</p>
-              <p>Yes, from 10 am to 2 pm. Shall I book a time for you?</p>
-              <p>11 am please</p>
-            </div>
+            <img className="vis" src="/img/services/auto.webp" width={1100} height={800} alt="" loading="lazy" />
             <h3>AI automation</h3>
             <details className="inc">
               <summary>
@@ -141,29 +116,7 @@ export default function Services() {
             </details>
           </article>
           <article className="tile s6">
-            <div className="vis check" aria-hidden="true">
-              <p>
-                <svg viewBox="0 0 26 26" aria-hidden="true">
-                  <rect width={26} height={26} rx="9" fill="#FF5B1E"></rect>
-                  <path d="M7 13.5l4 4 8-9" fill="none" stroke="#111" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"></path>
-                </svg>
-                Where money leaks
-              </p>
-              <p>
-                <svg viewBox="0 0 26 26" aria-hidden="true">
-                  <rect width={26} height={26} rx="9" fill="#FF5B1E"></rect>
-                  <path d="M7 13.5l4 4 8-9" fill="none" stroke="#111" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"></path>
-                </svg>
-                Which roles to hire first
-              </p>
-              <p>
-                <svg viewBox="0 0 26 26" aria-hidden="true">
-                  <rect width={26} height={26} rx="9" fill="#FF5B1E"></rect>
-                  <path d="M7 13.5l4 4 8-9" fill="none" stroke="#111" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"></path>
-                </svg>
-                Numbers investors can read
-              </p>
-            </div>
+            <img className="vis" src="/img/services/audit.webp" width={1100} height={800} alt="" loading="lazy" />
             <h3>Business audits, hiring and investor preparation</h3>
             <details className="inc">
               <summary>

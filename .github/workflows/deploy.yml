@@ -34,13 +34,14 @@ jobs:
       - name: Stop if something important is missing
         run: |
           cd out
-          for file in index.html 404.html robots.txt sitemap.xml .htaccess img/og.jpg video/film.mp4; do
+          for file in index.html 404.html robots.txt sitemap.xml .htaccess img/og.jpg video/film-2.mp4 video/team.mp4 img/night.webp; do
             test -s "$file" || { echo "::error::$file is missing"; exit 1; }
           done
           test "$(grep -o '<h1' index.html | wc -l)" = 1 || { echo "::error::The home page must have exactly one H1"; exit 1; }
           grep -q 'rel="canonical" href="https://arquettedigital.com' index.html || { echo "::error::The canonical link is missing"; exit 1; }
           grep -q 'application/ld+json' index.html || { echo "::error::The Google data is missing"; exit 1; }
           ! grep -qi 'noindex' index.html || { echo "::error::The home page is hidden from Google"; exit 1; }
+          ! test -e video/film.mp4 || { echo "::error::The old film with the spelling mistake is back"; exit 1; }
           echo "$GITHUB_SHA" > version.txt
 
       - name: Put the finished pages on main

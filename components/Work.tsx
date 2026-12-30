@@ -49,8 +49,8 @@ export default function Work() {
           </li>
           <li>
             <a href="https://easyrobotics.biz/" target="_blank" rel="noopener">
-              <div className="shot logo">
-                <img src="/img/clients/easyrobotics.webp" width={294} height={56} alt="" loading="lazy" />
+              <div className="shot">
+                <img src="/img/work/easyrobotics.webp" width={1280} height={820} alt="EasyRobotics website" loading="lazy" />
               </div>
               <b>EasyRobotics</b>
               <span>Robotics, Denmark. Website work</span>
@@ -103,8 +103,8 @@ export default function Work() {
           </li>
           <li>
             <a href="https://www.perfectuclinics.com/" target="_blank" rel="noopener">
-              <div className="shot logo">
-                <img src="/img/clients/perfectu.webp" width={100} height={100} alt="" loading="lazy" />
+              <div className="shot">
+                <img src="/img/work/perfectu.webp" width={1280} height={820} alt="Perfect U website" loading="lazy" />
               </div>
               <b>Perfect U</b>
               <span>Skin and hair, Bangalore</span>

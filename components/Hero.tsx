@@ -4,7 +4,9 @@ export default function Hero() {
       <section className="hero" id="top">
         <div className="hero-text">
           <h1>Business Consulting &amp; Digital Marketing Agency in Bangalore</h1>
-          <p className="display">Business Engineering for the Next Generation</p>
+          <p className="display">
+            <span>Business</span> <span>Engineering for</span> <span>the Next Generation</span>
+          </p>
           <div className="ask" data-ask>
             <fieldset>
               <legend className="sr">Where are you starting from?</legend>
@@ -39,13 +41,13 @@ export default function Hero() {
         <div className="hero-art">
           <div className="reel">
             <video
-              src="/video/work.mp4"
-              poster="/video/work.webp"
+              src="/video/team.mp4"
+              poster="/video/team.webp"
               autoPlay
               muted
               loop
               playsInline
-              aria-label="Arquette Digital’s team filming and working at a dental clinic"
+              aria-label="Arquette Digital’s team planning, filming and editing at a client’s clinic"
             ></video>
             <button className="pp" type="button" data-pause aria-label="Pause video">
               <svg viewBox="0 0 16 16" aria-hidden="true">

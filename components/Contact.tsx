@@ -2,10 +2,15 @@ export default function Contact() {
   return (
     <>
       <section className="contact wrap" id="contact">
-        <div className="card">
-          <div className="say">
+        <div className="finale">
+          <img src="/img/night.webp" width={1600} height={900} alt="" loading="lazy" />
+          <div>
             <h2 className="h">Ready to start, build or scale your business?</h2>
             <p className="lead">Tell us where you are. The first call is free.</p>
+          </div>
+        </div>
+        <div className="card">
+          <div className="say">
             <dl>
               <div>
                 <dt>Call</dt>
