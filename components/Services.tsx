@@ -8,7 +8,7 @@ export default function Services() {
         </div>
         <div className="bento">
           <article className="tile s5">
-            <div className="draw papers" aria-hidden="true">
+            <div className="vis papers" aria-hidden="true">
               <i>GST</i>
               <i>LLP</i>
               <i>Private Limited</i>
@@ -28,7 +28,7 @@ export default function Services() {
               </ul>
             </details>
           </article>
-          <article className="tile film s7">
+          <article className="tile s7 film">
             <video
               src="/video/site.mp4"
               poster="/video/site.webp"
@@ -57,7 +57,7 @@ export default function Services() {
               </ul>
             </details>
           </article>
-          <article className="tile film s7">
+          <article className="tile s7 film">
             <video
               src="/video/crew.mp4"
               poster="/video/crew.webp"
@@ -87,8 +87,8 @@ export default function Services() {
               </ul>
             </details>
           </article>
-          <article className="tile s5 warm">
-            <div className="draw city" aria-hidden="true">
+          <article className="tile s5">
+            <div className="vis" aria-hidden="true">
               <svg className="map" viewBox="0 0 400 200">
                 <g fill="none" stroke="#d9d6d0" strokeWidth="9" strokeLinecap="round">
                   <path d="M-10 60C90 40 150 90 250 66S380 60 420 30"></path>
@@ -122,7 +122,7 @@ export default function Services() {
             </details>
           </article>
           <article className="tile s6">
-            <div className="draw chat" aria-hidden="true">
+            <div className="vis chat" aria-hidden="true">
               <p>Hi, are you open on Sunday?</p>
               <p>Yes, from 10 am to 2 pm. Shall I book a time for you?</p>
               <p>11 am please</p>
@@ -141,7 +141,7 @@ export default function Services() {
             </details>
           </article>
           <article className="tile s6">
-            <div className="draw check" aria-hidden="true">
+            <div className="vis check" aria-hidden="true">
               <p>
                 <svg viewBox="0 0 26 26" aria-hidden="true">
                   <rect width={26} height={26} rx="9" fill="#FF5B1E"></rect>
