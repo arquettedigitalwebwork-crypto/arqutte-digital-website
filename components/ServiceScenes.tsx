@@ -41,7 +41,8 @@ export const scenes: Record<string, React.ReactNode> = {
       <p className="spot">The right location</p>
     </>
   ),
-  // the shop is closed and a customer writes: without AI nobody answers, with AI the visit gets booked
+  // the shop is closed and a customer writes: without AI nobody answers. With AI, all four things in the list happen:
+  // the chat assistant talks, the reply is instant, the CRM is updated and the team gets its tasks
   "auto-before": (
     <div className="chat no">
       <Phone status="Closed for the night">
@@ -49,18 +50,22 @@ export const scenes: Record<string, React.ReactNode> = {
         <p>Hello, anyone there?<small>9:55 pm</small></p>
         <p>OK, I’ll try another place<small>10:20 pm</small></p>
       </Phone>
-      <div className="ends"><p><Cross />Customer lost</p></div>
+      <div className="ends">{["No reply", "Nothing saved", "Customer lost"].map((end) => <p key={end}><Cross />{end}</p>)}</div>
     </div>
   ),
   auto: (
     <div className="chat">
-      <Phone status="Closed, AI is replying">
+      <Phone status="AI chat assistant is on">
         <p>Can I visit tomorrow?<small>9:40 pm</small></p>
         <p className="me"><b>AI</b>Yes! 11 am or 4 pm?</p>
         <p>11 am, please</p>
         <p className="me">Booked. See you at 11 am</p>
       </Phone>
-      <div className="ends"><p><Tick />Lead saved</p><p><Tick />Visit booked</p></div>
+      <div className="ends">
+        <p><Tick /><span>Instant reply<small>Sent at 9:40 pm</small></span></p>
+        <p><Tick /><span>Saved in CRM<small>New lead, 11 am visit</small></span></p>
+        <p><Tick /><span>Team tasks set<small>Confirm, prepare, follow up</small></span></p>
+      </div>
     </div>
   ),
   // the review is ticked off

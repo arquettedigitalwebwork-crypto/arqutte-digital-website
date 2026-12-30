@@ -39,7 +39,7 @@ const services: Service[] = [
     name: "AI automation",
     photo: "auto",
     before: ["A customer writes at night. Nobody replies, so they go elsewhere.", "A lit Closed sign at night. A customer sends three messages and gets no reply"],
-    after: ["AI replies at once, saves the lead and books the visit.", "The same Closed sign. The AI assistant answers the customer and books a visit"],
+    after: ["AI replies at once, books the visit, updates your CRM and gives your team the next steps.", "The same Closed sign. The AI assistant answers at once, books a visit, saves the lead in the CRM and sets tasks for the team"],
     items: ["AI chat assistants", "Instant replies to new leads", "CRM and sales workflows", "SOPs and process automation"],
   },
   {
