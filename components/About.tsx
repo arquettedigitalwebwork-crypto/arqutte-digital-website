@@ -1,3 +1,5 @@
+import SocialIcon from "./SocialIcon";
+
 export default function About() {
   return (
     <>
@@ -8,6 +10,7 @@ export default function About() {
             <b>Akash O M</b>
             <span>Founder</span>
             <a href="https://www.linkedin.com/in/akashom/" target="_blank" rel="noopener">
+              <SocialIcon name="LinkedIn" />
               LinkedIn
             </a>
           </figcaption>

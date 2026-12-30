@@ -1,3 +1,5 @@
+import SocialIcon from "./SocialIcon";
+
 export default function Contact() {
   return (
     <>
@@ -56,6 +58,7 @@ export default function Contact() {
             <label htmlFor="f-more">Tell us a little more</label>
             <textarea id="f-more" name="more" rows={3}></textarea>
             <button className="btn" type="submit">
+              <SocialIcon name="WhatsApp" plain />
               <span>Send on WhatsApp</span>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path

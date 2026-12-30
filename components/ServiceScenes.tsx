@@ -1,3 +1,5 @@
+import SocialIcon from "./SocialIcon";
+
 // The small animation on each "after" photo. Every scene is decoration: the same message is written under the photo.
 const Tick = () => (
   <svg className="tick" viewBox="0 0 26 26"><rect width={26} height={26} rx="8" fill="#FF5B1E" /><path d="M7 13.5l4 4 8-9" fill="none" stroke="#111" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -23,7 +25,7 @@ export const scenes: Record<string, React.ReactNode> = {
   // enquiries arrive from three places
   market: (
     <div className="pings">
-      {["Google", "Instagram", "WhatsApp"].map((from) => <p key={from}><i /><span><b>New enquiry</b>from {from}</span></p>)}
+      {(["Google", "Instagram", "WhatsApp"] as const).map((from) => <p key={from}><SocialIcon name={from} /><span><b>New enquiry</b>from {from}</span></p>)}
     </div>
   ),
   // two places are checked and dropped, the third is the right one
