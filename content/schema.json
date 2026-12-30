@@ -1,0 +1,277 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "LocalBusiness",
+        "ProfessionalService"
+      ],
+      "@id": "https://arquettedigital.com/#business",
+      "name": "Arquette Digital",
+      "legalName": "GrowthGenie Global Solutions LLP",
+      "url": "https://arquettedigital.com/",
+      "description": "Arquette Digital is a business consulting firm and digital marketing agency in Hebbal, Bangalore. We take a business from idea to investment: research, company registration, branding, website, AI systems, hiring, launch and marketing. Founders, investors, clinics and growing companies work with one team at every step.",
+      "slogan": "Business Engineering for the Next Generation",
+      "logo": "https://arquettedigital.com/img/apple-touch-icon.png",
+      "image": "https://arquettedigital.com/img/og.jpg",
+      "email": "info@arquettedigital.com",
+      "telephone": "+91-86600-86039",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-86600-86039",
+          "contactType": "sales",
+          "areaServed": "IN"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-80503-55854",
+          "contactType": "sales",
+          "areaServed": "IN"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Ground Floor, No. 9, 6th Main Rd, SBM Colony, Anandnagar, Hebbal",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "560032",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 13.0325075,
+        "longitude": 77.5900526
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Arquette%20Digital%20Hebbal%20Bengaluru&query_place_id=ChIJ6ZqV0CUXrjsRkAg1NOoMdMI",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bengaluru",
+          "alternateName": "Bangalore"
+        },
+        {
+          "@type": "Place",
+          "name": "Hebbal, Bengaluru"
+        },
+        {
+          "@type": "Place",
+          "name": "Koramangala, Bengaluru"
+        },
+        {
+          "@type": "Place",
+          "name": "HSR Layout, Bengaluru"
+        },
+        {
+          "@type": "Place",
+          "name": "Indiranagar, Bengaluru"
+        },
+        {
+          "@type": "Place",
+          "name": "MG Road, Bengaluru"
+        },
+        {
+          "@type": "Place",
+          "name": "Whitefield, Bengaluru"
+        },
+        {
+          "@type": "Place",
+          "name": "Electronic City, Bengaluru"
+        }
+      ],
+      "knowsAbout": [
+        "Business consulting",
+        "Business launch",
+        "Company registration",
+        "Website development",
+        "Branding",
+        "Social media marketing",
+        "Feasibility studies",
+        "Digital marketing",
+        "Local SEO",
+        "Google Ads",
+        "Meta Ads",
+        "Conversion optimisation",
+        "AI automation"
+      ],
+      "founder": {
+        "@id": "https://arquettedigital.com/#founder"
+      },
+      "sameAs": [
+        "https://www.instagram.com/arquette_digital",
+        "https://www.youtube.com/@Arquette_Digital"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Business launch and company registration",
+              "description": "Idea validation, Private limited, LLP and OPC registration, GST, PAN and trademark paperwork, Business model and pricing, Naming and brand identity, Website and digital setup.",
+              "provider": {
+                "@id": "https://arquettedigital.com/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Market research and feasibility reports",
+              "description": "Demand and competitor study, Location research, Investment and cost planning, Revenue and break-even, Three-year financial model, Risk check.",
+              "provider": {
+                "@id": "https://arquettedigital.com/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Branding, website development and business systems",
+              "description": "Brand identity, Company, clinic and retail websites, E-commerce websites, CRM setup, Sales funnels and lead tracking.",
+              "provider": {
+                "@id": "https://arquettedigital.com/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AI automation",
+              "description": "AI chat assistants, Instant replies to new leads, CRM and sales workflows, SOPs and process automation.",
+              "provider": {
+                "@id": "https://arquettedigital.com/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Digital marketing services and growth",
+              "description": "SEO, local SEO and AI search, Google Ads and Meta ads, Social media marketing and video, Lead generation, Conversion fixes, Quarterly growth plans.",
+              "provider": {
+                "@id": "https://arquettedigital.com/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Business audits, hiring and investor preparation",
+              "description": "Business and marketing audits, Hiring for the right roles, Pitch deck and financial plan, Investor introductions.",
+              "provider": {
+                "@id": "https://arquettedigital.com/#business"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://arquettedigital.com/#founder",
+      "name": "Akash O M",
+      "jobTitle": "Founder",
+      "sameAs": [
+        "https://www.linkedin.com/in/akashom/"
+      ],
+      "image": "https://arquettedigital.com/img/akash-o-m.webp",
+      "worksFor": {
+        "@id": "https://arquettedigital.com/#business"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://arquettedigital.com/#website",
+      "url": "https://arquettedigital.com/",
+      "name": "Arquette Digital",
+      "publisher": {
+        "@id": "https://arquettedigital.com/#business"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arquettedigital.com/#webpage",
+      "url": "https://arquettedigital.com/",
+      "name": "Business Consulting & Digital Marketing Agency in Bangalore",
+      "description": "Start, build or grow your business with one team. Business consulting firm and digital marketing agency in Bangalore, from registration to marketing.",
+      "isPartOf": {
+        "@id": "https://arquettedigital.com/#website"
+      },
+      "about": {
+        "@id": "https://arquettedigital.com/#business"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://arquettedigital.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Arquette Digital do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Arquette Digital builds businesses with their owners. We test the idea, register the company, create the brand and website, set up AI systems, help hire the team and run the marketing. You can use us for the whole journey or for one step."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I have a business idea. Where do I start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with a feasibility report. It checks demand, competitors, location, cost and break-even before you spend on rent or equipment. If the numbers don’t work, you find out early, and we help you change the plan or drop it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I have money to invest. Can you help me choose a business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Tell us your budget, location and how involved you want to be. We compare business options on demand, set-up cost, break-even and risk, then help you build the one you choose. We don’t advise on shares or mutual funds, and no business has guaranteed returns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you handle company registration in Bangalore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We help you choose between a private limited company, an LLP and an OPC, and our CA partners handle the registration, GST and trademark filing. The same team then moves on to your brand, website and launch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much do business consulting and digital marketing services cost in Bangalore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the scope. A feasibility report is a much smaller job than setting up a whole company. After a free 30-minute call, you get the fee in writing. Ad budgets are separate and go straight to Google or Meta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does digital marketing take to work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ads can bring enquiries soon after they go live. SEO is slower: Google’s own guidance says to allow four months to a year. We don’t guarantee rankings, because nobody honestly can."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you do digital marketing for clinics and hospitals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We’ve worked with ENT, dental, skin and hair clinics in Bangalore and Mysuru. We keep the information factual, never promise a treatment result, and plan the work around the National Medical Commission’s October 2026 advertising guidelines."
+          }
+        }
+      ]
+    }
+  ]
+}
