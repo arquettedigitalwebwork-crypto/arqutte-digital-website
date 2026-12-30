@@ -16,6 +16,9 @@ import Interactions from "@/components/Interactions";
 import Assistant from "@/components/Assistant";
 import schema from "@/lib/schema.json";
 
+// The chatbot is hidden for now. Change to true to show her.
+const SHOW_MAYA: boolean = false;
+
 export default function Home() {
   return (
     <>
@@ -40,7 +43,7 @@ export default function Home() {
       <Footer />
       <Film />
       <Interactions />
-      <Assistant />
+      {SHOW_MAYA && <Assistant />}
     </>
   );
 }

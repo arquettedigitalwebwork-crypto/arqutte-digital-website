@@ -20,6 +20,8 @@ Never edit `main` by hand: the next deploy replaces it. To undo a bad change, re
 
 ## Maya, the assistant
 
+**Hidden for now.** To show her, set `SHOW_MAYA` to `true` in `app/page.tsx`.
+
 She walks in from the right, greets, gives a tour of the page, answers questions and prepares a WhatsApp message for the free call. She loads after the page, uses no outside service and saves no chats.
 
 - What she knows and the tour texts: `lib/maya.ts`. Change it when the page's words change. FAQ answers come from `lib/schema.json`.
