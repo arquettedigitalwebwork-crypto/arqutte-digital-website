@@ -38,25 +38,14 @@ export default function Numbers() {
             </small>
           </div>
           <div className="answer">
-            <p className="count" data-count aria-live="polite">
-              500
+            <p className="count">
+              <span className="sr" data-count aria-live="polite">
+                500
+              </span>
+              <b data-roll aria-hidden="true" dangerouslySetInnerHTML={{ __html: "500" }} />
             </p>
             <p data-note>sales a month to break even. That is about 20 a day over 26 days.</p>
-            <svg viewBox="0 0 560 250" aria-hidden="true">
-              <path data-s="area"></path>
-              <line className="base" x1="0" y1="222" x2="560" y2="222"></line>
-              <path data-s="costs"></path>
-              <path data-s="income"></path>
-              <line data-s="drop"></line>
-              <circle data-s="dot" r="9"></circle>
-              <text data-s="tc">Costs</text>
-              <text data-s="ti" textAnchor="end">
-                Income
-              </text>
-              <text data-s="tb" textAnchor="middle" y="244">
-                Break-even
-              </text>
-            </svg>
+            <svg data-chart role="img" aria-label="Costs and income lines crossing at break-even" />
           </div>
         </div>
       </section>

@@ -112,6 +112,9 @@ export default function Work() {
           </li>
         </ul>
         <div className="wrap">
+          <div className="track" aria-hidden="true">
+            <i data-track />
+          </div>
           <a className="own" href="https://camitra.in/" target="_blank" rel="noopener">
             <div>
               <p>Our own product</p>

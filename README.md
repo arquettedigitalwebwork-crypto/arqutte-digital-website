@@ -5,7 +5,8 @@ The finished page from the developer package of 30 December 2026, used as delive
 Next.js 16 (App Router) with `output: "export"`: `npm run build` writes plain files to `out/`, which can be uploaded as is to Hostinger's `public_html`.
 
 - `components/`: one file for each part of the page.
-- `lib/site.js`: all behaviour (videos, film window, 12 steps, break-even planner, WhatsApp form). The WhatsApp number is set once, at the top.
+- `lib/site.js`: all behaviour (videos, film window, WhatsApp form). The WhatsApp number is set once, at the top.
+- `lib/motion.js`: scroll motion (3D letter, 12 steps, break-even chart, services, client work, plan, industries). `lib/arquette-a.js` draws the 3D letter with three.js, loaded after the page.
 - `lib/schema.json`: structured data. The FAQ words are in `components/Questions.tsx` too, so change both together.
 - `app/globals.css`: colours and spacing are at the top.
 - `public/video/film.mp4` loads only when someone presses "Watch our film".

@@ -34,7 +34,7 @@ jobs:
       - name: Stop if something important is missing
         run: |
           cd out
-          for file in index.html 404.html robots.txt sitemap.xml .htaccess img/og.jpg video/film-2.mp4 video/team.mp4 img/night.webp; do
+          for file in index.html 404.html robots.txt sitemap.xml .htaccess img/og.jpg video/film-2.mp4 video/team.mp4 img/night-bg.webp; do
             test -s "$file" || { echo "::error::$file is missing"; exit 1; }
           done
           test "$(grep -o '<h1' index.html | wc -l)" = 1 || { echo "::error::The home page must have exactly one H1"; exit 1; }

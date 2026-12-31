@@ -1,3 +1,5 @@
+import Mark from "./Mark";
+
 export default function Hero() {
   return (
     <>
@@ -55,7 +57,7 @@ export default function Hero() {
               </svg>
             </button>
           </div>
-          <img className="mark" src="/img/a-3d.webp" width={1400} height={1100} alt="" fetchPriority="high" />
+          <Mark id="a1" />
           <button className="watch" type="button" data-film>
             <i>
               <svg viewBox="0 0 16 16" aria-hidden="true">

@@ -1,4 +1,3 @@
-import BeforeAfter from "./BeforeAfter";
 import { scenes } from "./ServiceScenes";
 
 type Service = { name: string; photo: string; /** a separate after photo; without it, the same photo is used twice */ two?: boolean; before: [string, string]; after: [string, string]; items: string[] };
@@ -98,7 +97,6 @@ export default function Services() {
         ))}
       </div>
       <p className="note">The photos and chats are examples. The website on the laptop is one we worked on, for EasyRobotics.</p>
-      <BeforeAfter />
     </section>
   );
 }

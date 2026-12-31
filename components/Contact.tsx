@@ -1,3 +1,5 @@
+import MapFrame from "./MapFrame";
+import Mark from "./Mark";
 import SocialIcon from "./SocialIcon";
 
 export default function Contact() {
@@ -5,7 +7,8 @@ export default function Contact() {
     <>
       <section className="contact wrap" id="contact">
         <div className="finale">
-          <img src="/img/night.webp" width={1600} height={900} alt="" loading="lazy" />
+          <img src="/img/night-bg.webp" width={1344} height={784} alt="" loading="lazy" />
+          <Mark id="a3" />
           <div>
             <h2 className="h">Ready to start, build or scale your business?</h2>
             <p className="lead">Tell us where you are. The first call is free.</p>
@@ -74,12 +77,7 @@ export default function Contact() {
             <small>This opens WhatsApp with your message ready to send. Nothing is saved on this website.</small>
           </form>
         </div>
-        <iframe
-          className="mapf"
-          src="https://www.google.com/maps?q=Arquette%20Digital%2C%206th%20Main%20Rd%2C%20Anandnagar%2C%20Hebbal%2C%20Bengaluru%20560032&z=16&output=embed"
-          title="Map to Arquette Digital, Hebbal"
-          loading="lazy"
-        ></iframe>
+        <MapFrame />
       </section>
     </>
   );
