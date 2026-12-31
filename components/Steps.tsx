@@ -20,6 +20,7 @@ export default function Steps() {
   return (
     <section className="journey" id="steps" data-journey>
       <div className="pin">
+        <canvas className="gl" data-gl="steps" aria-hidden="true" />
         <Mark id="a2" />
         <div className="tell">
           <h2>One team, from idea to investment</h2>

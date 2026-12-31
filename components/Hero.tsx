@@ -70,6 +70,7 @@ export default function Hero() {
             </span>
           </button>
         </div>
+        <canvas className="gl" data-gl="hero" aria-hidden="true" />
       </section>
     </>
   );

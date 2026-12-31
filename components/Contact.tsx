@@ -8,6 +8,7 @@ export default function Contact() {
       <section className="contact wrap" id="contact">
         <div className="finale">
           <img src="/img/night-bg.webp" width={1344} height={784} alt="" loading="lazy" />
+          <canvas className="gl" data-gl="night" aria-hidden="true" />
           <Mark id="a3" />
           <div>
             <h2 className="h">Ready to start, build or scale your business?</h2>

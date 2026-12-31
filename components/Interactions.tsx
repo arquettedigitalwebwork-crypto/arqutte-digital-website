@@ -9,5 +9,5 @@ export default function Interactions() {
     const stops = [initSite(), initMotion()];
     return () => stops.forEach((stop) => stop());
   }, []);
-  return <canvas className="letter" data-a aria-hidden="true" />;
+  return null;
 }

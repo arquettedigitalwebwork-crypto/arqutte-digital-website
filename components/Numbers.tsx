@@ -20,6 +20,8 @@ export default function Numbers() {
               Your cost for that sale<output data-o="unit">₹300</output>
             </label>
             <input id="unit" type="range" min="0" max="4000" step="50" defaultValue="300" />
+          </div>
+          <div className="next">
             <a className="btn" href="#contact" data-topic="I want a feasibility report">
               <span>Get my feasibility report</span>
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -45,8 +47,8 @@ export default function Numbers() {
               <b data-roll aria-hidden="true" dangerouslySetInnerHTML={{ __html: "500" }} />
             </p>
             <p data-note>sales a month to break even. That is about 20 a day over 26 days.</p>
-            <svg data-chart role="img" aria-label="Costs and income lines crossing at break-even" />
           </div>
+          <svg data-chart role="img" aria-label="Costs and income lines crossing at break-even" />
         </div>
       </section>
     </>
