@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <>
       <footer className="wrap">
-        <img src="/img/logo-dark.webp" width={540} height={94} alt="Arquette Digital" loading="lazy" />
+        <img src="/img/logo-light.webp" width={540} height={94} alt="Arquette Digital" loading="lazy" />
         <nav aria-label="Footer">
           <a href="https://www.instagram.com/arquette_digital" target="_blank" rel="noopener">
             <SocialIcon name="Instagram" />
