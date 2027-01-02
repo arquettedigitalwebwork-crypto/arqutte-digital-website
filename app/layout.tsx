@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     images: ["/img/og.jpg"],
   },
   twitter: { card: "summary_large_image" },
+  // Google Search Console ownership. Keep this: removing it ends the verification.
+  verification: { google: "XjZGk40mH8WC9gLszk5aD7KAOhkcv4a6ko9SPRCJh1Y" },
   icons: { icon: "/img/favicon.png", apple: "/img/apple-touch-icon.png" },
 };
 export const viewport: Viewport = { themeColor: "#ffffff" };
