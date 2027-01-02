@@ -25,7 +25,10 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
-// Google tag (container GTM-MG6FZJ5M, which sends visits to GA4). Add it only once. Not loaded in `npm run dev`, so our own previews are not counted.
+// Google containers. GTM-MG6FZJ5M sends visits to GA4 (G-Z379WKTGBQ). GTM-KDN9WFLD is the Tag Manager container for other tags:
+// never add the same GA4 ID there, or every visit is counted twice. Both share the one start-up code below.
+// Not loaded in `npm run dev`, so our own previews are not counted.
+const CONTAINERS = ["GTM-MG6FZJ5M", "GTM-KDN9WFLD"];
 const GOOGLE_TAG = `
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -39,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" data-scroll-behavior="smooth">
       <head>
-        {counted && <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MG6FZJ5M" />}
+        {counted && CONTAINERS.map((id) => <script key={id} async src={`https://www.googletagmanager.com/gtm.js?id=${id}`} />)}
         {counted && <script dangerouslySetInnerHTML={{ __html: GOOGLE_TAG }} />}
       </head>
       <body>{children}</body>
